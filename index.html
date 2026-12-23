@@ -7,7 +7,7 @@
     <meta name="description" content="What's new in Quiz Chaos by 8BiT Softworks: Recheck, PDF Hub, Mayabi and the App Market. Free Android app for Bangladesh medical admission prep.">
     <meta name="author" content="8BiT Softworks">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#0c0c0e">
+    <meta name="theme-color" content="#f4efe4">
     <link rel="canonical" href="https://adnanxmacro.github.io/quiz-chaos-/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -26,8 +26,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="img/home.jpg">
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/motion.js" defer></script>
 
     <script type="application/ld+json">
     {
@@ -102,13 +104,43 @@
             <p class="fine">Free for Android 5.0 and up. No ads, no premium.</p>
           </div>
 
-          <nav class="index" aria-label="In this update">
-            <p class="index-title">In this update</p>
-            <a href="#recheck"><strong>Recheck</strong><span>Audit a question in place</span></a>
-            <a href="#pdf-hub"><strong>PDF Hub</strong><span>Notes and papers beside the daily</span></a>
-            <a href="#mayabi"><strong>Mayabi</strong><span>A guide to Houses, ranks and 1v1</span></a>
-            <a href="#market"><strong>App Market</strong><span>More study apps inside the app</span></a>
-          </nav>
+          <div class="device">
+            <div class="phone" data-screens>
+              <img class="is-on" src="img/home.jpg" width="720" height="1533" alt="Quiz Chaos home screen with today's challenge and the Prepare section" fetchpriority="high">
+              <img src="img/exams.jpg" width="720" height="1533" alt="" aria-hidden="true">
+              <img src="img/report.jpg" width="720" height="1533" alt="" aria-hidden="true">
+            </div>
+            <img class="dragon dragon-hero" src="img/dragon.gif" width="16" height="16" alt="">
+            <div class="pills" data-pills hidden role="group" aria-label="Screen shown on the phone">
+              <button type="button" aria-pressed="true">Home</button>
+              <button type="button" aria-pressed="false">Exams</button>
+              <button type="button" aria-pressed="false">Report</button>
+              <button type="button" class="pause" data-pause>Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="index wrap" aria-label="In this update">
+        <a href="#recheck"><strong>Recheck</strong><span>Audit a question in place</span></a>
+        <a href="#pdf-hub"><strong>PDF Hub</strong><span>Notes and papers beside the daily</span></a>
+        <a href="#mayabi"><strong>Mayabi</strong><span>A guide to Houses, ranks and 1v1</span></a>
+        <a href="#market"><strong>App Market</strong><span>More study apps inside the app</span></a>
+      </nav>
+
+      <section class="try" data-quiz hidden aria-labelledby="try-title">
+        <div class="wrap">
+          <div class="sheet reveal">
+            <h2 id="try-title">Try one question from the bank</h2>
+            <p class="q" lang="bn">বৈজ্ঞানিক ঘটনার অনুমিত ব্যাখ্যা যা এখনো প্রমাণিত হয়নি—</p>
+            <div class="opts">
+              <button type="button"><i>A</i><span lang="bn">তত্ত্ব</span></button>
+              <button type="button"><i>B</i><span lang="bn">ধারণা</span></button>
+              <button type="button" data-right><i>C</i><span lang="bn">অনুকল্প</span></button>
+              <button type="button"><i>D</i><span lang="bn">নীতি</span></button>
+            </div>
+            <p class="result" aria-live="polite">Fill a bubble to answer.</p>
+          </div>
         </div>
       </section>
 
@@ -120,11 +152,11 @@
           </div>
 
           <!--
-            ADD FUTURE UPDATES: copy one <article class="entry"> block below,
+            ADD FUTURE UPDATES: copy one <article class="entry reveal"> block below,
             paste it at the TOP of this list, and change the text.
           -->
           <div class="entries">
-            <article class="entry" id="recheck">
+            <article class="entry reveal" id="recheck">
               <div class="entry-name">
                 <span class="icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/><path d="m8.4 11 1.9 1.9 3.3-3.7"/></svg>
@@ -136,7 +168,7 @@
                 <p>Audit the stem, the options and the answer key while you are still on the question. Recheck is advisory only, so it never changes a score.</p>
               </div>
             </article>
-            <article class="entry" id="pdf-hub">
+            <article class="entry reveal" id="pdf-hub">
               <div class="entry-name">
                 <span class="icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
@@ -148,7 +180,7 @@
                 <p>Your study notes and papers live as folders inside the app. Open what you need, then go back and sit the quiz.</p>
               </div>
             </article>
-            <article class="entry" id="mayabi">
+            <article class="entry reveal" id="mayabi">
               <div class="entry-name">
                 <span class="icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 20v-4H4V5Z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>
@@ -170,18 +202,18 @@
             <h2>See it in the app</h2>
             <p>Where to find the new features in the latest build.</p>
           </div>
-          <div class="shots">
+          <div class="shots reveal">
             <figure>
-              <img src="img/home.jpg" width="720" height="1600" alt="Quiz Chaos home screen with the Prepare section showing Exams, Syllabus, Vocabulary and PDF Hub">
+              <img src="img/home.jpg" width="720" height="1533" alt="Quiz Chaos home screen with the Prepare section showing Exams, Syllabus, Vocabulary and PDF Hub" loading="lazy">
               <figcaption>Home. PDF Hub sits with Exams, Syllabus and Vocabulary.</figcaption>
             </figure>
             <figure>
-              <img src="img/more.jpg" width="720" height="1600" alt="The More menu listing House, Hit List, Shop, Syllabus, Vocabulary, Simulations, PDF Hub, App Market, 1v1 Match, Study Journal, Mayabi and Settings">
-              <figcaption>The More menu. PDF Hub, App Market and Mayabi.</figcaption>
+              <img src="img/exams.jpg" width="720" height="1533" alt="Exams screen with Practice Session, Retry My Mistakes, Subject wise drill and Custom Room" loading="lazy">
+              <figcaption>Exams. Practice, retry your mistakes and custom rooms.</figcaption>
             </figure>
             <figure>
-              <img src="img/mayabi.jpg" width="720" height="1600" alt="Mayabi chat screen, locked until you add your own API key">
-              <figcaption>Mayabi stays locked until you add your own API key.</figcaption>
+              <img src="img/report.jpg" width="720" height="1533" alt="Report card with an overall grade and a score for each subject" loading="lazy">
+              <figcaption>Report card. A grade for each subject and your missed questions.</figcaption>
             </figure>
           </div>
         </div>
@@ -207,34 +239,39 @@
       <section id="arena" class="section section-tint">
         <div class="wrap">
           <div class="narrow">
+            <img class="dragon" src="img/dragon.gif" width="16" height="16" alt="" loading="lazy">
             <h2>Still the same daily arena</h2>
             <p>Quiz Chaos is still the daily medical admission paper, with practice, 1v1 duels, five Houses and a streak dragon. For the full tour and install steps, visit the <a href="https://adnanxmacro.github.io/Qq/">main Quiz Chaos page</a>.</p>
           </div>
           <div class="strip" tabindex="0" role="region" aria-label="More Quiz Chaos screens, scroll sideways">
             <figure>
-              <img src="img/exams.jpg" width="720" height="1600" alt="Exams screen with the daily paper, Practice Session and Custom Room" loading="lazy">
-              <figcaption>Exams. Daily paper, practice and custom rooms.</figcaption>
-            </figure>
-            <figure>
-              <img src="img/1v1.jpg" width="720" height="1600" alt="1v1 Match setup with quick match, questions, format, timer and negative marking options" loading="lazy">
+              <img src="img/1v1.jpg" width="720" height="1533" alt="1v1 Match setup with quick match, subjects, questions, format, timer and negative marking options" loading="lazy">
               <figcaption>1v1 Match. Pick the format, timer and marking.</figcaption>
             </figure>
             <figure>
-              <img src="img/leaderboard.jpg" width="720" height="1600" alt="Leaderboard with a top three podium and ranked list; player names are blurred" loading="lazy">
+              <img src="img/house.jpg" width="720" height="1533" alt="My House screen with weekly house standings; player names are blurred" loading="lazy">
+              <figcaption>House. Standings that reset every week.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/leaderboard.jpg" width="720" height="1533" alt="Leaderboard with a top three podium and ranked list; player names are blurred" loading="lazy">
               <figcaption>Leaderboard. Points, accuracy and streaks.</figcaption>
             </figure>
             <figure>
-              <img src="img/profile.jpg" width="720" height="1600" alt="Profile screen showing national rank, level, tier and prestige; account ID is blurred" loading="lazy">
+              <img src="img/profile.jpg" width="720" height="1533" alt="Profile screen showing national rank, level, tier and prestige; account ID is blurred" loading="lazy">
               <figcaption>Profile. Rank, level, tier and prestige.</figcaption>
             </figure>
             <figure>
-              <img src="img/shop.jpg" width="720" height="1600" alt="Shop screen with loading screen cosmetics bought with KC" loading="lazy">
+              <img src="img/shop.jpg" width="720" height="1533" alt="Shop screen with loading screen cosmetics bought with KC" loading="lazy">
               <figcaption>Shop. Cosmetic loading screens, bought with KC.</figcaption>
             </figure>
             <figure>
-              <img src="img/journal.jpg" width="720" height="1600" alt="Study Journal with weakness notes, daily targets and a study session timer" loading="lazy">
+              <img src="img/journal.jpg" width="720" height="1533" alt="Study Journal with weakness notes, daily targets and a study session timer" loading="lazy">
               <figcaption>Study Journal. Notes, targets and study sessions.</figcaption>
             </figure>
+          </div>
+          <div class="arrows" data-arrows hidden>
+            <button type="button" data-dir="-1" aria-label="Previous screens">&#8592;</button>
+            <button type="button" data-dir="1" aria-label="Next screens">&#8594;</button>
           </div>
         </div>
       </section>
