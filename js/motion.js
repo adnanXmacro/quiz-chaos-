@@ -1,48 +1,64 @@
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) e.target.classList.add('in');
-    });
-  },
-  { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
-);
+  // Phone screens: switch by hand, or auto-advance until paused.
+  const screens = [...document.querySelectorAll('[data-screens] img')];
+  const pills = document.querySelector('[data-pills]');
+  if (screens.length && pills) {
+    const tabs = [...pills.querySelectorAll('button:not([data-pause])')];
+    const pause = pills.querySelector('[data-pause]');
+    let at = 0, paused = calm.matches;
+    const show = (n) => {
+      at = n;
+      screens.forEach((img, i) => {
+        img.classList.toggle('is-on', i === n);
+        img.setAttribute('aria-hidden', i === n ? 'false' : 'true');
+      });
+      tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === n));
+    };
+    const label = () => { pause.textContent = paused ? 'Play' : 'Pause'; };
+    screens[1].alt = 'Quiz Chaos exams screen';
+    screens[2].alt = 'Quiz Chaos report card screen';
+    tabs.forEach((t, i) => t.addEventListener('click', () => { paused = true; label(); show(i); }));
+    pause.addEventListener('click', () => { paused = !paused; label(); });
+    calm.addEventListener('change', () => { paused = calm.matches; label(); });
+    setInterval(() => { if (!paused && !document.hidden) show((at + 1) % screens.length); }, 3800);
+    label();
+    pills.hidden = false;
+  }
 
-document.querySelectorAll('.block .reveal, .bento .reveal, .row .reveal, .steps .reveal, .market.reveal').forEach((el) => io.observe(el));
+  // Sample question.
+  const quiz = document.querySelector('[data-quiz]');
+  if (quiz) {
+    const options = [...quiz.querySelectorAll('.opts button')];
+    const result = quiz.querySelector('.result');
+    options.forEach((b) => b.addEventListener('click', () => {
+      options.forEach((o) => o.classList.toggle('picked', o === b));
+      result.textContent = b.hasAttribute('data-right')
+        ? 'Correct. An unproven explanation is a hypothesis (অনুকল্প).'
+        : 'Not this one. Try another bubble.';
+    }));
+    quiz.hidden = false;
+  }
 
-const dock = document.querySelector('.dock');
-const hero = document.querySelector('.hero');
-if (dock && hero) {
-  const dockIo = new IntersectionObserver(
-    ([e]) => dock.classList.toggle('show', !e.isIntersecting),
-    { threshold: 0.15 }
-  );
-  dockIo.observe(hero);
-}
+  // Arrows for the screenshot strip.
+  const strip = document.querySelector('.strip');
+  const arrows = document.querySelector('[data-arrows]');
+  if (strip && arrows) {
+    arrows.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) strip.scrollBy({ left: b.dataset.dir * strip.clientWidth * 0.8, behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+    arrows.hidden = false;
+  }
 
-if (!reduce) {
-  document.querySelectorAll('.magnetic').forEach((btn) => {
-    btn.addEventListener('pointermove', (ev) => {
-      const r = btn.getBoundingClientRect();
-      const x = ev.clientX - r.left - r.width / 2;
-      const y = ev.clientY - r.top - r.height / 2;
-      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+  // Reveal blocks that start below the fold.
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); }
     });
-    btn.addEventListener('pointerleave', () => {
-      btn.style.transform = '';
-    });
-  });
-
-  document.querySelectorAll('.tilt').forEach((card) => {
-    card.addEventListener('pointermove', (ev) => {
-      const r = card.getBoundingClientRect();
-      const px = (ev.clientX - r.left) / r.width - 0.5;
-      const py = (ev.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `rotateX(${-py * 6}deg) rotateY(${px * 7}deg)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
+  }
+})();

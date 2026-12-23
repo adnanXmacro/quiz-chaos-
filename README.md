@@ -9,7 +9,7 @@ This repository is the update page only. It does not contain the app source or t
 
 ## Screenshots
 
-App screens live in `img/` (720 x 1600 JPG, about 50 to 100 KB each). The leaderboard and profile screens have player names and the account ID blurred. Re-do the blur on any new screenshot that shows other people's data.
+App screens live in `img/` (720 x 1533 JPG, about 70 to 100 KB each). The leaderboard, house and profile screens have player names and the account ID blurred. Re-do the blur on any new screenshot that shows other people's data.
 
 ## Adding a new update
 
