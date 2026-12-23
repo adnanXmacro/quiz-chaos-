@@ -52,6 +52,17 @@
     arrows.hidden = false;
   }
 
+  // Bottom menu on phones: mark the section being read.
+  const tabs = [...document.querySelectorAll('.tabbar a')];
+  if (tabs.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const tab = tabs.find((t) => t.hash === '#' + e.target.id);
+      if (e.isIntersecting) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    tabs.forEach((t) => { const el = document.querySelector(t.hash); if (el) spy.observe(el); });
+  }
+
   // Reveal blocks that start below the fold.
   if (!calm.matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
