@@ -221,3 +221,15 @@ figcaption{margin-top:12px;font-size:16px;color:var(--dim)}
   .cmp-row>span:nth-child(2)::before{content:"Typical app: ";font-weight:600}
   .cmp-row>span:nth-child(3)::before{content:"Quiz Chaos: ";color:var(--ink)}
 }
+
+/* key differences */
+.diff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.diff{padding:26px;border-radius:28px;background:var(--ink);color:var(--paper);box-shadow:var(--lift)}
+.diff b{display:block;font:700 44px var(--head);color:var(--red-soft,#ff6b81);line-height:1}
+.diff h3{font-size:28px;margin:10px 0 8px;color:var(--paper)}
+.diff p{margin:0;opacity:.86}
+.diff:nth-child(1){background:var(--red);}
+.diff:nth-child(1) b{color:#fff;opacity:.85}
+.diff-cta{margin:26px 0 0;text-align:center}
+@media (max-width:860px){.diff-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.diff{padding:20px;border-radius:22px}.diff b{font-size:36px}.diff h3{font-size:25px}}
