@@ -72,4 +72,20 @@
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); }
     });
   }
+
+  // Difference board: play the rows in when it scrolls into view.
+  const board = document.querySelector('[data-board]');
+  if (board) {
+    if ('IntersectionObserver' in window && !calm.matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { board.classList.add('in'); io.disconnect(); } }), { threshold: 0.2 });
+      io.observe(board);
+    } else board.classList.add('in');
+  }
+
+  // Thin reading-progress bar at the top.
+  const bar = document.querySelector('.progress i');
+  if (bar && !calm.matches) {
+    const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
 })();
