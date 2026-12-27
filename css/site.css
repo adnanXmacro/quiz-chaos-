@@ -97,7 +97,7 @@ h1{font-size:clamp(56px,8.4vw,108px);line-height:.95;animation:rise .8s var(--ea
 #mayabi .icon{background:rgba(90,56,112,.16);color:#5a3870}
 .entry-lead{font-weight:600;font-size:21px;line-height:1.35}
 
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,280px));justify-content:center;gap:34px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,240px));justify-content:center;gap:34px}
 figure{margin:0}
 figure img{display:block;width:100%;border-radius:26px;border:1px solid var(--line);box-shadow:var(--lift);transition:transform .35s var(--ease)}
 figure:hover img{transform:translateY(-8px) rotate(-.6deg)}
@@ -129,7 +129,7 @@ figcaption{margin-top:12px;font-size:16px;color:var(--dim)}
 @media (max-width:860px){
   .hero-grid,.market,.entries{grid-template-columns:minmax(0,1fr)}
   .index{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .shots{grid-template-columns:minmax(0,280px)}
+  .shots{grid-template-columns:repeat(2,minmax(0,240px))}
   .topnav{display:none}
   .section{padding:64px 0}
 }
